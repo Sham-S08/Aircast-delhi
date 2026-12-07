@@ -1,0 +1,12 @@
+.venv
+__pycache__
+.pytest_cache
+data/raw
+data/interim
+data/processed
+data/reference
+artifacts
+cache
+*.sqlite
+.env
+notebooks

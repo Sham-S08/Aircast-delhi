@@ -1,5 +1,6 @@
 """Central config: paths, target, timezone, CPCB breakpoints, seeds."""
 from pathlib import Path
+import pandas as pd
 
 # --- Paths ---
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,43 +40,34 @@ ENV_FIRMS_KEY = "FIRMS_MAP_KEY"
 ENV_OPENAQ_KEY = "OPENAQ_API_KEY"
 
 # --- Station Coordinates (Lat, Lon) for Delhi ---
-STATION_COORDS = {
-    'DL001': (28.8126, 77.1700),  # Alipur
-    'DL002': (28.7300, 77.1200),  # Anand Vihar
-    'DL003': (28.6900, 77.1100),  # Ashok Vihar
-    'DL004': (28.6300, 77.0600),  # Aya Nagar
-    'DL005': (28.5600, 77.0600),  # Bawana
-    'DL006': (28.5700, 77.0800),  # Burari Crossing
-    'DL007': (28.6400, 77.1800),  # Chandni Chowk
-    'DL008': (28.7100, 77.1000),  # DTU
-    'DL009': (28.7400, 77.2800),  # Dilshad Garden
-    'DL010': (28.6500, 77.2900),  # Dr. Karni Singh Shooting Range
-    'DL011': (28.6200, 77.0900),  # Dwarka Sector 8
-    'DL012': (28.7400, 77.1500),  # IGI Airport T3
-    'DL013': (28.6900, 77.1100),  # ITO
-    'DL014': (28.6600, 77.1100),  # IHBAS
-    'DL015': (28.5800, 77.2200),  # Jawaharlal Nehru Stadium
-    'DL016': (28.5900, 77.2500),  # Lodhi Road
-    'DL017': (28.6800, 77.1800),  # Mandir Marg
-    'DL018': (28.5500, 77.1700),  # Mathura Road
-    'DL019': (28.7200, 77.2000),  # Majlis Park
-    'DL020': (28.6600, 77.1200),  # Mundka
-    'DL021': (28.6700, 77.1400),  # Narela
-    'DL022': (28.5900, 77.1900),  # NSIT Dwarka
-    'DL023': (28.7000, 77.1500),  # Okhla Phase 2
-    'DL024': (28.6800, 77.2200),  # Patparganj
-    'DL025': (28.6500, 77.1200),  # Punjabi Bagh
-    'DL026': (28.6100, 77.0800),  # Pusa
-    'DL027': (28.7000, 77.2000),  # R K Puram
-    'DL028': (28.6900, 77.1500),  # Rohini
-    'DL029': (28.6400, 77.1300),  # Siri Fort
-    'DL030': (28.6800, 77.1700),  # Shadipur
-    'DL031': (28.7100, 77.2000),  # Shakur Basti
-    'DL032': (28.6600, 77.2600),  # Shastri Park
-    'DL033': (28.6100, 77.1200),  # Sirifort
-    'DL034': (28.6800, 77.1200),  # Sonia Vihar
-    'DL035': (28.6900, 77.1000),  # Sri Aurobindo Marg
-    'DL036': (28.6100, 77.2100),  # Talkatora Garden
-    'DL037': (28.6500, 77.2200),  # Vivek Vihar
-    'DL038': (28.6700, 77.1000),  # Wazirpur
-}
+def get_station_coords():
+    """Load verified coordinates from the reference CSV."""
+    # Use Path(__file__).resolve().parent.parent to get the project root
+    root_dir = Path(__file__).resolve().parent.parent
+    coords_path = root_dir / "data" / "reference" / "station_coords.csv"
+    
+    if not coords_path.exists():
+        print(f"WARNING: Coordinate file not found at {coords_path}")
+        return {}
+        
+    df = pd.read_csv(coords_path)
+    # Return a dictionary: {'DL001': (lat, lon), ...}
+    return {row['station_id']: (row['lat'], row['lon']) for _, row in df.iterrows()}
+
+STATION_COORDS = get_station_coords()
+
+
+# --- Calendar Flags ---
+# Approximate start/end of crop-burning season (Oct 15 - Nov 30)
+BURNING_SEASON_START = (10, 15)  # (Month, Day)
+BURNING_SEASON_END = (11, 30)    # (Month, Day)
+
+# Diwali Dates (2015-2020)
+DIWALI_DATES = [
+    "2015-11-11",
+    "2016-10-30",
+    "2017-10-19",
+    "2018-11-07",
+    "2019-10-27",
+    "2020-11-14"
+]

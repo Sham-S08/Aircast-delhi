@@ -17,12 +17,17 @@ except ModuleNotFoundError:
 
 app = FastAPI(title="AirCast Delhi API")
 
-# Load model and data once when the server starts
-print("Loading model and data...")
-model = xgb.XGBRegressor()
-model.load_model(ARTIFACTS / "xgboost_v1.json")
+# Load data and models once when server starts
+print("Loading data and models...")
 df = pd.read_parquet(DATA_PROCESSED / "delhi_features.parquet")
 
+# Load the 3 models into a dictionary
+models = {}
+for horizon in [6, 24, 72]:
+    model = xgb.XGBRegressor()
+    model.load_model(ARTIFACTS / f"xgboost_{horizon}h.json")
+    models[horizon] = model
+    
 # Define the expected request format
 class ForecastRequest(BaseModel):
     station_id: str
@@ -71,4 +76,50 @@ def get_forecast(req: ForecastRequest):
         "station": req.station_id,
         "date": req.date,
         "forecasts": results
+    }
+
+class BestTimeRequest(BaseModel):
+    station_id: str
+    date: str
+
+@app.get("/hotspots")
+def get_hotspots():
+    """Returns the ranked list of pollution hotspots."""
+    hotspots_path = DATA_PROCESSED / "hotspots.parquet"
+    if not hotspots_path.exists():
+        raise HTTPException(status_code=404, detail="Hotspot data not generated yet.")
+    
+    df = pd.read_parquet(hotspots_path)
+    # Return as a list of dictionaries for the frontend
+    return df.to_dict(orient="records")
+
+@app.post("/best-time")
+def get_best_time(req: BestTimeRequest):
+    """Finds the cleanest hour of the day for a station."""
+    station_df = df[
+        (df['station'] == req.station_id) & 
+        (df['timestamp'].dt.date.astype(str) == req.date)
+    ].sort_values('timestamp')
+    
+    if station_df.empty:
+        raise HTTPException(status_code=404, detail="No data found for this date.")
+        
+    best_row = station_df.loc[station_df[TARGET_COL].idxmin()]
+    worst_row = station_df.loc[station_df[TARGET_COL].idxmax()]
+    
+    best_pm25 = float(best_row[TARGET_COL])
+    worst_pm25 = float(worst_row[TARGET_COL])
+    
+    improvement = 0.0
+    if worst_pm25 > 0:
+        improvement = ((worst_pm25 - best_pm25) / worst_pm25) * 100
+        
+    return {
+        "station_id": req.station_id,
+        "date": req.date,
+        "best_hour": best_row['timestamp'].strftime('%I:%M %p'),
+        "best_pm25": round(best_pm25, 2),
+        "worst_hour": worst_row['timestamp'].strftime('%I:%M %p'),
+        "worst_pm25": round(worst_pm25, 2),
+        "exposure_reduction_percent": round(improvement, 1)
     }

@@ -24,3 +24,5 @@ mlruns/
 .vscode/
 Thumbs.db
 '@ | Out-File -Encoding utf8 .gitignore
+.cache.sqlite
+cache/

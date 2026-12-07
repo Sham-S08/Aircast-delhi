@@ -1,0 +1,39 @@
+station_id,name,lat,lon,source,source_url,checked_on,status
+DL001,"Alipur, Delhi - DPCC",28.815329,77.15301,OpenAQ,https://explore.openaq.org/locations/6932,2026-12-07,verified
+DL002,"Anand Vihar, Delhi - DPCC",28.646835,77.316032,OpenAQ,https://explore.openaq.org/locations/235,2026-12-07,verified
+DL003,"Ashok Vihar, Delhi - DPCC",28.6957202,77.1812947,OpenAQ,https://explore.openaq.org/locations/5762,2026-12-07,verified
+DL004,"Aya Nagar, Delhi - IMD",28.474261,77.131606,OpenAQ,https://explore.openaq.org/locations/5570,2026-12-07,verified
+DL005,"Bawana, Delhi - DPCC",28.7762,77.051074,OpenAQ,https://explore.openaq.org/locations/8472,2026-12-07,verified
+DL006,"Burari Crossing, Delhi - IMD",28.7256504,77.2011573,OpenAQ,https://explore.openaq.org/locations/5541,2026-12-07,verified
+DL007,"CRRI Mathura Road, Delhi - IMD",28.5512005,77.2735737,OpenAQ,https://explore.openaq.org/locations/5627,2026-12-07,verified
+DL008,"DTU, Delhi - CPCB",28.7500499,77.1112615,OpenAQ,https://explore.openaq.org/locations/5626,2026-12-07,verified
+DL009,"Dr. Karni Singh Shooting Range, Delhi - DPCC",28.4997315,77.2649067,OpenAQ,https://explore.openaq.org/locations/5744,2026-12-07,verified
+DL010,"Dwarka-Sector 8, Delhi - DPCC",28.5206826,76.8023871,OpenAQ,https://explore.openaq.org/locations/5760,2026-12-07,verified
+DL011,"East Arjun Nagar, Delhi - CPCB",28.655601699999995,77.2859318,OpenAQ,https://explore.openaq.org/locations/7434,2026-12-07,verified
+DL012,"IGI Airport (T3), Delhi - IMD",28.56,77.094,OpenAQ,https://explore.openaq.org/locations/15,2026-12-07,verified
+DL013,"IHBAS, Dilshad Garden, Delhi - CPCB",28.6821,77.305,OpenAQ,https://explore.openaq.org/locations/431,2026-12-07,verified
+DL014,"ITO, Delhi - CPCB",28.628624,77.24106,OpenAQ,https://explore.openaq.org/locations/5613,2026-12-07,verified
+DL015,"Jahangirpuri, Delhi - DPCC",28.7258373,77.1605631,OpenAQ,https://explore.openaq.org/locations/5761,2026-12-07,verified
+DL016,"Jawaharlal Nehru Stadium, Delhi - DPCC",28.5828503,77.2321778,OpenAQ,https://explore.openaq.org/locations/5754,2026-12-07,verified
+DL017,"Lodhi Road, Delhi - IMD",28.5918245,77.2273074,OpenAQ,https://explore.openaq.org/locations/5634,2026-12-07,verified
+DL018,"Major Dhyan Chand National Stadium, Delhi - DPCC",28.6125027,77.2351994,OpenAQ,https://explore.openaq.org/locations/5755,2026-12-07,verified
+DL019,"Mandir Marg, Delhi - DPCC",28.6341,77.2005,OpenAQ,https://explore.openaq.org/locations/236,2026-12-07,verified
+DL020,"Mundka, Delhi - DPCC",28.684678,77.076574,OpenAQ,https://explore.openaq.org/locations/10486,2026-12-07,verified
+DL021,"NSIT Dwarka, Delhi - CPCB",28.60909,77.0325413,OpenAQ,https://explore.openaq.org/locations/5622,2026-12-07,verified
+DL022,"Najafgarh, Delhi - DPCC",28.570173,76.933762,OpenAQ,https://explore.openaq.org/locations/10488,2026-12-07,verified
+DL023,"Narela, Delhi - DPCC",28.8446874,77.0332666,OpenAQ,https://explore.openaq.org/locations/5763,2026-12-07,verified
+DL024,"Nehru Nagar, Delhi - DPCC",28.5639543,77.2587868,OpenAQ,https://explore.openaq.org/locations/5766,2026-12-07,verified
+DL025,"North Campus, DU, Delhi - IMD",28.6573814,77.1585447,OpenAQ,https://explore.openaq.org/locations/5610,2026-12-07,verified
+DL026,"Okhla Phase-2, Delhi - DPCC",28.5366411,77.2664587,OpenAQ,https://explore.openaq.org/locations/5765,2026-12-07,verified
+DL027,"Patparganj, Delhi - DPCC",28.6310495,77.2846218,OpenAQ,https://explore.openaq.org/locations/5742,2026-12-07,verified
+DL028,"Punjabi Bagh, Delhi - DPCC",28.674045,77.131023,OpenAQ,https://explore.openaq.org/locations/50,2026-12-07,verified
+DL029,"Pusa, Delhi - DPCC",28.639645,77.146263,OpenAQ,https://explore.openaq.org/locations/5404,2026-12-07,verified
+DL030,"Pusa, Delhi - IMD",28.639645,77.146263,OpenAQ,https://explore.openaq.org/locations/5404,2026-12-07,verified
+DL031,"R K Puram, Delhi - DPCC",28.563262,77.186937,OpenAQ,https://explore.openaq.org/locations/17,2026-12-07,verified
+DL032,"Rohini, Delhi - DPCC",28.7407056,77.0577492,OpenAQ,https://explore.openaq.org/locations/5743,2026-12-07,verified
+DL033,"Shadipur, Delhi - CPCB",28.651699999999998,77.1581,OpenAQ,https://explore.openaq.org/locations/2503,2026-12-07,verified
+DL034,"Sirifort, Delhi - CPCB",28.5504249,77.2159377,OpenAQ,https://explore.openaq.org/locations/5586,2026-12-07,verified
+DL035,"Sonia Vihar, Delhi - DPCC",28.67795,77.29868,OpenAQ,https://explore.openaq.org/locations/5759,2026-12-07,verified
+DL036,"Sri Aurobindo Marg, Delhi - DPCC",28.531346,77.190156,OpenAQ,https://explore.openaq.org/locations/10484,2026-12-07,verified
+DL037,"Vivek Vihar, Delhi - DPCC",28.6687803,77.3130982,OpenAQ,https://explore.openaq.org/locations/5753,2026-12-07,verified
+DL038,"Wazirpur, Delhi - DPCC",28.699793,77.165453,OpenAQ,https://explore.openaq.org/locations/8915,2026-12-07,verified
